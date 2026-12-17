@@ -7,7 +7,6 @@ export const useActiveNav = () => {
     const sections = document.querySelectorAll('section[id]');
     if (!sections.length) return;
 
-    // Use IntersectionObserver for 60fps zero-reflow active nav tracking
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -24,28 +23,8 @@ export const useActiveNav = () => {
 
     sections.forEach((section) => observer.observe(section));
 
-    // Smooth scrolling delegation for anchor clicks
-    const handleAnchorClick = (e) => {
-      const anchor = e.target.closest('a[href^="#"]');
-      if (!anchor) return;
-      const targetId = anchor.getAttribute('href');
-      if (!targetId || targetId === '#' || targetId.length <= 1) return;
-
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }
-    };
-
-    document.addEventListener('click', handleAnchorClick);
-
     return () => {
       sections.forEach((section) => observer.unobserve(section));
-      document.removeEventListener('click', handleAnchorClick);
     };
   }, []);
 

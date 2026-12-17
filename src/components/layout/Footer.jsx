@@ -25,15 +25,15 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="relative py-14 px-4 sm:px-6 border-t border-slate-200/80 dark:border-white/5 bg-slate-50 dark:bg-[#09090b] overflow-hidden transition-colors duration-300">
+    <footer className="relative py-14 px-4 sm:px-6 border-t border-slate-200/70 dark:border-white/5 bg-[#FCFCFD]/85 dark:bg-[#09090b] overflow-hidden transition-colors duration-300">
       {/* Subtle Hairline Accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl px-4 sm:px-6 pointer-events-none">
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent"></div>
       </div>
-      
+
       <div className="max-w-6xl mx-auto flex flex-col items-center">
-        
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -63,7 +63,7 @@ const Footer = () => {
           </a>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -86,7 +86,7 @@ const Footer = () => {
             </div>
           )}
         </motion.div>
-        
+
       </div>
     </footer>
   );

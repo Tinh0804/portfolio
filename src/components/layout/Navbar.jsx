@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import ThemeToggle from '../ui/ThemeToggle';
+import MagneticButton from '../ui/MagneticButton';
 
 const Navbar = ({ activeSection }) => {
   const { t, i18n } = useTranslation();
@@ -39,18 +40,17 @@ const Navbar = ({ activeSection }) => {
 
   return (
     <>
-      <motion.nav 
+      <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
         className="fixed w-full top-0 md:top-6 z-50 flex justify-center pointer-events-none px-4 transform-gpu [backface-visibility:hidden]"
       >
-        <div 
-          className={`pointer-events-auto transition-all duration-500 flex items-center justify-between rounded-none md:rounded-full ${
-            scrolled || isMobileMenuOpen
-              ? 'bg-white/80 dark:bg-black/60 backdrop-blur-xl border-b md:border border-black/10 dark:border-white/10 shadow-2xl px-6 py-3 w-full md:max-w-5xl' 
-              : 'bg-transparent border-transparent px-6 py-4 w-full md:max-w-6xl'
-          }`}
+        <div
+          className={`pointer-events-auto transition-all duration-500 flex items-center justify-between rounded-none md:rounded-full ${scrolled || isMobileMenuOpen
+            ? 'bg-white/80 dark:bg-black/60 backdrop-blur-xl border-b md:border border-black/10 dark:border-white/10 shadow-2xl px-6 py-3 w-full md:max-w-5xl'
+            : 'bg-transparent border-transparent px-6 py-4 w-full md:max-w-6xl'
+            }`}
         >
           {/* Logo */}
           <a href="#home" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
@@ -79,13 +79,12 @@ const Navbar = ({ activeSection }) => {
                 <a
                   key={link.id}
                   href={`#${link.id}`}
-                  className={`text-sm xl:text-base font-semibold transition-colors hover:text-slate-900 dark:hover:text-white relative ${
-                    isActive ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-zinc-300'
-                  }`}
+                  className={`text-sm xl:text-base font-semibold transition-colors hover:text-slate-900 dark:hover:text-white relative ${isActive ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-zinc-300'
+                    }`}
                 >
                   {link.label}
                   {isActive && (
-                    <motion.div 
+                    <motion.div
                       layoutId="nav-indicator"
                       className="absolute -bottom-2 left-0 w-full h-[2px] bg-sky-500 dark:bg-sky-400"
                     />
@@ -104,14 +103,16 @@ const Navbar = ({ activeSection }) => {
               <span className="font-bold text-xs sm:text-sm">{i18n.language.startsWith('vi') ? 'VI' : 'EN'}</span>
             </button>
             <ThemeToggle />
-            
+
             {/* Desktop Contact Button */}
-            <a 
-              href="#contact"
-              className="px-5 xl:px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-black text-sm xl:text-base font-bold rounded-full hover:bg-sky-500 dark:hover:bg-sky-400 hover:text-white dark:hover:text-white hover:scale-105 transition-all duration-300 shadow-lg"
-            >
-              {t('nav.letsTalk', "Let's Talk")}
-            </a>
+            <MagneticButton strength={0.22}>
+              <a
+                href="#contact"
+                className="px-5 xl:px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-black text-sm xl:text-base font-bold rounded-full hover:bg-sky-500 dark:hover:bg-sky-400 hover:text-white dark:hover:text-white hover:scale-105 transition-all duration-300 shadow-lg"
+              >
+                {t('nav.letsTalk', "Let's Talk")}
+              </a>
+            </MagneticButton>
           </div>
 
           {/* Mobile & Tablet Toggle Bar (iPad, phones, watches < 1024px) */}
@@ -151,9 +152,8 @@ const Navbar = ({ activeSection }) => {
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={closeMobileMenu}
-                  className={`text-xl font-display tracking-wide ${
-                    activeSection === link.id ? 'text-sky-500 dark:text-sky-400' : 'text-slate-600 dark:text-zinc-300'
-                  }`}
+                  className={`text-xl font-display tracking-wide ${activeSection === link.id ? 'text-sky-500 dark:text-sky-400' : 'text-slate-600 dark:text-zinc-300'
+                    }`}
                 >
                   {link.label}
                 </a>
